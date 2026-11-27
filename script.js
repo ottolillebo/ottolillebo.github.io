@@ -14,6 +14,11 @@ function setLanguage(language) {
     image.alt = selected === "en" ? image.dataset.altEn : image.dataset.altNb;
   });
 
+  // Figurer med tekst i bildet har en egen fil per språk (data-src-nb / data-src-en).
+  document.querySelectorAll("img[data-src-nb][data-src-en]").forEach((image) => {
+    image.src = selected === "en" ? image.dataset.srcEn : image.dataset.srcNb;
+  });
+
   languageButtons.forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.langButton === selected));
   });
