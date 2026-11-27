@@ -318,6 +318,11 @@ main,
   font-size: 0.82rem;
 }
 
+/* Flere notater etter hverandre: unngå dobbel strek mellom dem. */
+.note-preview + .note-preview {
+  border-top: 0;
+}
+
 .note-preview:hover h3,
 .note-preview:hover .note-cta {
   color: var(--accent);
